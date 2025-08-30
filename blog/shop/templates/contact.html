@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>صفحه اصلی</title>
+  <style>
+    /* Reset & base */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'IranSans', Tahoma, Arial, sans-serif;
+      background: #1a1a2e;
+      color: #e0e0e0;
+      direction: rtl;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    a {
+      color: #f4f4f4;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    a:hover {
+      color: #00adb5;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1100px;
+      margin: 40px auto;
+      padding: 0 15px;
+    }
+
+    /* Slideshow styles */
+    .slideshow {
+      position: relative;
+      width: 100%;
+      height: 400px;
+      overflow: hidden;
+      border-radius: 15px;
+      box-shadow: 0 8px 25px rgba(0, 173, 181, 0.6);
+      margin-bottom: 50px;
+      background: linear-gradient(135deg, #16222a 0%, #3a6073 100%);
+    }
+    .slides {
+      display: flex;
+      width: 300%;
+      height: 100%;
+      transition: transform 1s ease;
+    }
+    .slide {
+      width: 100%;
+      flex-shrink: 0;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 2.5rem;
+      font-weight: bold;
+      text-shadow: 0 0 15px rgba(0,0,0,0.7);
+      padding: 20px;
+      user-select: none;
+    }
+    .slide1 {
+      background: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
+    }
+    .slide2 {
+      background: url('https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
+    }
+    .slide3 {
+      background: url('https://images.unsplash.com/photo-1499084732479-de2c02d45fc4?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
+    }
+
+    /* Overlay on slides */
+    .slide::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(26,26,46,0.6);
+      z-index: 0;
+    }
+    .slide > span {
+      position: relative;
+      z-index: 1;
+      background: rgba(0, 173, 181, 0.7);
+      padding: 15px 30px;
+      border-radius: 10px;
+      box-shadow: 0 6px 15px rgba(0,173,181,0.7);
+    }
+
+    /* Slide navigation buttons */
+    .slider-btn {
+      position: absolute;
+      top: 50%;
+      background: rgba(0,0,0,0.4);
+      border: none;
+      color: white;
+      font-size: 2rem;
+      padding: 10px 15px;
+      cursor: pointer;
+      border-radius: 50%;
+      user-select: none;
+      transform: translateY(-50%);
+      transition: background 0.3s ease;
+      z-index: 10;
+    }
+    .slider-btn:hover {
+      background: #00adb5;
+      box-shadow: 0 0 12px #00adb5;
+    }
+    .prev {
+      left: 15px;
+    }
+    .next {
+      right: 15px;
+    }
+
+    /* Posts section */
+    .posts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+      gap: 30px;
+    }
+    .post {
+      background: linear-gradient(145deg, #16222a, #3a6073);
+      border-radius: 15px;
+      box-shadow: 8px 8px 16px #111827,
+                  -8px -8px 16px #3f6a82;
+      overflow: hidden;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      color: #e0e0e0;
+      user-select: none;
+    }
+    .post:hover {
+      transform: translateY(-10px) scale(1.05);
+      box-shadow: 12px 12px 20px #00adb5,
+                  -12px -12px 20px #00f4ff;
+    }
+    .post img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+      border-bottom: 3px solid #00adb5;
+    }
+    .post:hover img {
+      transform: scale(1.1) rotate(2deg);
+      filter: brightness(0.9);
+    }
+    .post-content {
+      padding: 20px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .post-title {
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+      font-weight: 700;
+      color: #00f4ff;
+      text-shadow: 0 0 8px #00f4ff;
+      transition: color 0.3s ease;
+    }
+    .post-title:hover {
+      color: #ffdd57;
+      text-shadow: 0 0 15px #ffdd57;
+    }
+    .post-excerpt {
+      flex-grow: 1;
+      font-size: 1rem;
+      color: #c7e8f3;
+      line-height: 1.4;
+      margin-bottom: 15px;
+    }
+    .read-more {
+      align-self: flex-start;
+      font-weight: 700;
+      font-size: 1rem;
+      color: #00adb5;
+      padding: 6px 14px;
+      border-radius: 12px;
+      background: rgba(0, 173, 181, 0.15);
+      box-shadow: inset 0 0 5px #00adb5;
+      transition: background 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .read-more:hover {
+      background: #00adb5;
+      color: #1a1a2e;
+      box-shadow: 0 0 12px #00adb5;
+    }
+
+    /* Responsive & nice scrollbar */
+    @media (max-width: 600px) {
+      .slideshow {
+        height: 300px;
+      }
+      .slide {
+        font-size: 1.8rem;
+        padding: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <section class="slideshow" aria-label="اسلاید شو">
+      <div class="slides" id="slides">
+        <div class="slide slide1"><span>خوش آمدید به سایت ما</span></div>
+        <div class="slide slide2"><span>برترین محتواهای روز</span></div>
+        <div class="slide slide3"><span>با ما همراه باشید</span></div>
+      </div>
+      <button class="slider-btn prev" aria-label="اسلاید قبلی" id="prevBtn">&#10094;</button>
+      <button class="slider-btn next" aria-label="اسلاید بعدی" id="nextBtn">&#10095;</button>
+    </section>
+
+    <section class="posts" aria-label="پست‌ها">
+      <article class="post" tabindex="0">
+        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=600&q=80" alt="تصویر پست اول" />
+        <div class="post-content">
+          <h2 class="post-title">پست اول: دنیای برنامه نویسی</h2>
+          <p class="post-excerpt">کشف جدیدترین تکنولوژی‌ها و ابزارهای برنامه نویسی برای توسعه پروژه‌های فوق العاده.</p>
+          <a href="#" class="read-more">ادامه مطلب</a>
+        </div>
+      </article>
+
+      <article class="post" tabindex="0">
+        <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=600&q=80" alt="تصویر پست دوم" />
+        <div class="post-content">
+          <h2 class="post-title">پست دوم: طراحی خلاقانه</h2>
+          <p class="post-excerpt">آشنایی با اصول طراحی مدرن و پیاده سازی رابط‌های کاربری جذاب و کاربرپسند.</p>
+          <a href="#" class="read-more">ادامه مطلب</a>
+        </div>
+      </article>
+
+      <article class="post" tabindex="0">
+        <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=600&q=80" alt="تصویر پست سوم" />
+        <div class="post-content">
+          <h2 class="post-title">پست سوم: زندگی دیجیتال</h2>
+          <p class="post-excerpt">راهکارهایی برای بهبود کیفیت زندگی در دنیای فناوری و استفاده بهینه از ابزارهای دیجیتال.</p>
+          <a href="#" class="read-more">ادامه مطلب</a>
+        </div>
+      </article>
+    </section>
+  </div>
+
+  <script>
+    const slides = document.getElementById('slides');
+    const totalSlides = slides.children.length;
+    let currentIndex = 0;
+    const delay = 5000; // 5 seconds
+
+    function goToSlide(index) {
+      if (index < 0) index = totalSlides - 1;
+      if (index >= totalSlides) index = 0;
+      slides.style.transform = 'translateX(' + (index * -100) + '%)';
+      currentIndex = index;
+    }
+
+    document.getElementById('prevBtn').addEventListener('click', () => {
+      goToSlide(currentIndex - 1);
+      resetAutoSlide();
+    });
+    document.getElementById('nextBtn').addEventListener('click', () => {
+      goToSlide(currentIndex + 1);
+      resetAutoSlide();
+    });
+
+    let autoSlideInterval = setInterval(() => {
+      goToSlide(currentIndex + 1);
+    }, delay);
+
+    function resetAutoSlide() {
+      clearInterval(autoSlideInterval);
+      autoSlideInterval = setInterval(() => {
+        goToSlide(currentIndex + 1);
+      }, delay);
+    }
+  </script>
+</body>
+</html>
+
